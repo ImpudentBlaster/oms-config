@@ -1,0 +1,128 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "3e619faacfe0a10c0c064012f219a7a1"
+name = "OMS-Config"
+application_url = "https://functionality-escape-gps-meditation.trycloudflare.com"
+embedded = true
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = """
+read_analytics,
+read_assigned_fulfillment_orders,
+write_assigned_fulfillment_orders,
+read_cart_transforms,
+write_cart_transforms,
+read_checkout_and_accounts_configurations,
+write_checkout_and_accounts_configurations,
+read_checkout_branding_settings,
+write_checkout_branding_settings,
+read_content,
+write_content,
+read_customers,
+write_customers,
+read_customer_events,
+read_discounts,
+write_discounts,
+read_draft_orders,
+write_draft_orders,
+read_files,
+write_files,
+read_fulfillments,
+write_fulfillments,
+read_gift_cards,
+write_gift_cards,
+read_inventory,
+write_inventory,
+read_locales,
+write_locales,
+read_locations,
+read_markets,
+write_markets,
+read_metaobject_definitions,
+write_metaobject_definitions,
+read_metaobjects,
+write_metaobjects,
+read_merchant_managed_fulfillment_orders,
+write_merchant_managed_fulfillment_orders,
+read_online_store_navigation,
+write_online_store_navigation,
+read_online_store_pages,
+write_online_store_pages,
+read_orders,
+write_orders,
+read_payment_customizations,
+write_payment_customizations,
+read_payment_terms,
+write_payment_terms,
+read_price_rules,
+write_price_rules,
+read_product_feeds,
+write_product_feeds,
+read_products,
+write_products,
+read_publications,
+write_publications,
+read_purchase_options,
+write_purchase_options,
+read_returns,
+write_returns,
+read_script_tags,
+write_script_tags,
+read_shipping,
+write_shipping,
+read_themes,
+write_themes,
+read_translations,
+write_translations,
+read_store_credit_accounts,
+read_store_credit_account_transactions,
+write_store_credit_account_transactions,
+write_app_proxy
+"""
+
+[product.metafields.app.demo_info]
+type = "single_line_text_field"
+name = "Demo Source Info"
+description = "Tracks products created by the Shopify app template for development"
+
+  [product.metafields.app.demo_info.access]
+  admin = "merchant_read_write"
+
+[metaobjects.app.example]
+name = "Example"
+description = "An example metaobject definition created by this template"
+
+  [metaobjects.app.example.access]
+  admin = "merchant_read_write"
+
+[metaobjects.app.example.fields.title]
+name = "Title"
+type = "single_line_text_field"
+required = true
+
+[metaobjects.app.example.fields.description]
+name = "Description"
+type = "multi_line_text_field"
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/uninstalled"
+  topics = [ "app/uninstalled" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/scopes_update"
+  topics = [ "app/scopes_update" ]
+
+[auth]
+redirect_urls = [ "https://example.com/api/auth" ]
+
+[build]
+automatically_update_urls_on_dev = true
+
+[app_proxy]
+url = "/api"
+prefix = "apps"
+subpath = "spapi"
